@@ -1,33 +1,151 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sleep Street</title>
-  <link rel="stylesheet" href="css/home.css"/>
+  <title>Sleep Street — Planejamento de Viagens</title>
+  <link rel="stylesheet" href="css/home.css" />
 </head>
 <body>
 
-  <main class="container">
+  <!-- Fundo atmosférico clean -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow glow-top"></div>
+    <div class="glow glow-bottom"></div>
+    <div class="subtle-grid"></div>
+  </div>
 
-    <header>
-      <h1>sleep street</h1>
-    </header>
+  <!-- Cabeçalho -->
+  <header class="navbar">
+    <div class="brand">
+      <div class="brand-logo">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+        </svg>
+      </div>
+      <span class="brand-title">Sleep Street</span>
+    </div>
 
-    <section class="conteudo">
-      <h2>Bem-vindo</h2>
-      <p>Planeje sua viagem com controle total do seu orçamento.</p>
+    <div class="nav-badge">
+      <span class="dot"></span>
+      <span>LaviAir &bull; 2026</span>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="hero">
+    <section class="hero-left">
+      <div class="eyebrow">
+        <span class="spark">✦</span>
+        <span>EXPERIÊNCIA COMPLETA DE VIAGEM</span>
+      </div>
+
+      <h1>
+        Seu roteiro,<br />
+        seu orçamento,<br />
+        <span class="navy-accent">sem improviso.</span>
+      </h1>
+
+      <p class="subtitle">
+        Centralize gastos, organize sua mala por clima e descubra lugares verificados em um painel moderno feito para viajar com tranquilidade.
+      </p>
+
+      <div class="cta-row">
+        <button id="btnEntrar" class="btn-main">
+          <span>Entrar ou criar conta</span>
+          <div class="btn-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </div>
+        </button>
+      </div>
+
+      <div class="trust-row">
+        <div class="trust-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>Controle de teto financeiro</span>
+        </div>
+        <div class="trust-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>Checklist inteligente</span>
+        </div>
+        <div class="trust-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span>Gestão de reembolsos</span>
+        </div>
+      </div>
     </section>
 
-    <section class="acoes">
-      <button id="btnEntrar" class="btn-principal">Entrar / Criar Conta</button>
+    <!-- Composição Visual Moderna em Camadas -->
+    <section class="hero-right" aria-hidden="true">
+      <div class="visual-stage">
+        <!-- Cartão Principal Azul-Marinho -->
+        <div class="navy-pass">
+          <div class="pass-top">
+            <span class="pass-label">ITINERÁRIO DIGITAL</span>
+            <span class="pass-chip">2026</span>
+          </div>
+
+          <div class="pass-route">
+            <div class="city-block">
+              <span class="iata">CWB</span>
+              <small>Origem</small>
+            </div>
+
+            <div class="flight-arc">
+              <svg width="120" height="36" viewBox="0 0 120 36" fill="none">
+                <path d="M4 30 C 35 4, 85 4, 116 30" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-dasharray="4 4"/>
+              </svg>
+              <div class="arc-plane">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="city-block right">
+              <span class="iata">DEST</span>
+              <small>Próximo destino</small>
+            </div>
+          </div>
+
+          <div class="pass-progress">
+            <div class="progress-head">
+              <span>Orçamento da viagem</span>
+              <strong>72% disponível</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cartão Flutuante Branco + Azul Clarinho -->
+        <div class="floating-card">
+          <div class="float-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+          </div>
+          <div class="float-text">
+            <strong>Bagagem &amp; Roteiro</strong>
+            <span>Tudo sincronizado em um só lugar</span>
+          </div>
+          <span class="float-check">✓</span>
+        </div>
+      </div>
     </section>
-
-    <footer>
-      <small>Sleep Street</small>
-    </footer>
-
   </main>
+
+  <footer class="footer">
+    <span>Sleep Street &copy; 2026</span>
+    <span>Plataforma de Organização de Viagens</span>
+  </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
   <script src="js/home.js"></script>

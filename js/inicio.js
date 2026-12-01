@@ -90,7 +90,7 @@ function render(dados) {
 const btnBusca = document.querySelector('.atalho[data-rota="busca"]');
 if (btnBusca) {
   btnBusca.addEventListener('click', () => {
-    window.location.href = 'estabelecimentos_2.html';
+    window.location.href = 'estabelecimentos.html';
   });
 }
 

@@ -1,28 +1,59 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sleep Street · Painel</title>
+  <title>Sleep Street — Painel LaviAir</title>
   <link rel="stylesheet" href="css/inicio.css" />
 </head>
 <body>
 
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow glow-top"></div>
+    <div class="subtle-grid"></div>
+  </div>
+
   <div class="app-layout">
     <!-- Menu Lateral -->
     <aside class="sidebar">
-      <div class="logo">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-        Sleep Street
+      <div class="sidebar-top">
+        <a href="index.html" class="brand">
+          <div class="brand-logo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+            </svg>
+          </div>
+          <span class="brand-title">Sleep Street</span>
+        </a>
+
+        <nav class="menu">
+          <a href="inicio.html" class="ativo">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+            <span>Início</span>
+          </a>
+          <a href="#">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+            <span>Minhas Viagens</span>
+          </a>
+          <a href="#">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            <span>Despesas</span>
+          </a>
+          <a href="#">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+            <span>Checklist</span>
+          </a>
+          <a href="#">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+            <span>Reembolsos</span>
+          </a>
+        </nav>
       </div>
-      
-      <nav class="menu">
-        <a href="#" class="ativo">Início</a>
-        <a href="#">Minhas Viagens</a>
-        <a href="#">Despesas</a>
-        <a href="#">Checklist</a>
-        <a href="#">Reembolsos</a>
-      </nav>
+
+      <div class="sidebar-badge">
+        <span class="dot"></span>
+        <span>LaviAir &bull; 2026</span>
+      </div>
     </aside>
 
     <!-- Conteúdo Principal -->
@@ -34,84 +65,157 @@
           <p class="saudacao">Bem-vindo de volta,</p>
           <h1 id="nomeUsuario">Carregando...</h1>
         </div>
-        <button class="btn-perfil">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-        </button>
+
+        <div class="topo-acoes">
+          <div class="nav-badge">
+            <span class="dot"></span>
+            <span>LaviAir OS</span>
+          </div>
+          <button class="btn-perfil" title="Perfil do viajante">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </button>
+        </div>
       </header>
 
-      <!-- Área de Grid -->
+      <!-- Aviso Menor de Idade -->
+      <div id="avisoMenor" class="aviso oculto">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+        <span>Atenção: É necessário vínculo com um responsável legal para criar viagens solo.</span>
+      </div>
+
+      <!-- Grid Dashboard -->
       <div class="grid-dashboard">
         
-        <!-- Coluna Esquerda (Viagem e Despesas) -->
+        <!-- Coluna Esquerda -->
         <div class="coluna-esquerda">
           
-          <!-- Card de Viagem Ativa -->
-          <section id="cardViagem" class="card card-viagem oculto">
-            <div class="card-header">
+          <!-- Card de Viagem Ativa (Cartão Azul-Marinho) -->
+          <section id="cardViagem" class="card-viagem oculto">
+            <div class="card-viagem-top">
               <div>
-                <span class="tag">Viagem Ativa</span>
+                <span class="tag">VIAGEM ATIVA</span>
                 <h2 id="destinoViagem">—</h2>
                 <p id="periodoViagem" class="subtitulo">—</p>
               </div>
+              <div class="plane-circle">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+                </svg>
+              </div>
             </div>
+
             <div class="orcamento">
               <div class="valores">
-                <div><span class="label">Orçamento</span><strong id="tetoOrcamento">R$ 0,00</strong></div>
-                <div><span class="label">Gasto</span><strong id="gastoOrcamento">R$ 0,00</strong></div>
+                <div>
+                  <span class="label">Orçamento total</span>
+                  <strong id="tetoOrcamento">R$ 0,00</strong>
+                </div>
+                <div class="dir">
+                  <span class="label">Total gasto</span>
+                  <strong id="gastoOrcamento">R$ 0,00</strong>
+                </div>
               </div>
+
               <div class="barra-progresso">
                 <div id="barraProgresso" class="progresso" style="width: 0%"></div>
               </div>
-              <p id="saldoOrcamento" class="saldo">Saldo: R$ 0,00</p>
+
+              <div class="orcamento-footer">
+                <p id="saldoOrcamento" class="saldo">Saldo: R$ 0,00</p>
+                <span class="lavi-tag">LaviAir Budget</span>
+              </div>
             </div>
           </section>
 
           <!-- Estado Vazio -->
           <section id="estadoVazio" class="card card-vazio oculto">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+            <div class="vazio-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+              </svg>
+            </div>
             <h3>Nenhuma viagem planejada</h3>
-            <p>Você ainda não tem uma viagem ativa. Que tal começar a planejar a próxima?</p>
+            <p>Você ainda não tem uma viagem ativa. Que tal começar a planejar o seu próximo destino agora?</p>
             <button class="btn-principal">Criar nova viagem</button>
           </section>
 
           <!-- Despesas Recentes -->
           <section class="card">
-            <h3>Despesas Recentes</h3>
+            <div class="section-head">
+              <h3>Despesas Recentes</h3>
+              <span class="section-pill">Últimos registros</span>
+            </div>
             <ul id="listaDespesas" class="lista-despesas"></ul>
             <p id="semDespesas" class="vazio-texto oculto">Nenhuma despesa registrada nesta viagem.</p>
           </section>
 
         </div>
 
-        <!-- Coluna Direita (Atalhos Rápidos) -->
+        <!-- Coluna Direita (Ações Rápidas) -->
         <div class="coluna-direita">
           <section class="card card-atalhos">
-            <h3>Ações Rápidas</h3>
+            <div class="section-head">
+              <h3>Ações Rápidas</h3>
+              <span class="section-pill">Atalhos</span>
+            </div>
+
             <div class="grade-atalhos">
-              <!-- Atalho 1 -->
               <button class="atalho" data-rota="busca">
-                <div class="icone-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></div>
-                <span>Buscar Locais</span>
+                <div class="icone-box">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </div>
+                <div class="atalho-info">
+                  <span>Buscar Locais</span>
+                  <small>Restaurantes, hotéis e rotas</small>
+                </div>
+                <span class="seta">↗</span>
               </button>
-              <!-- Atalho 2 -->
+
               <button class="atalho" data-rota="despesa">
-                <div class="icone-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
-                <span>Add Despesa</span>
+                <div class="icone-box">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                </div>
+                <div class="atalho-info">
+                  <span>Add Despesa</span>
+                  <small>Registrar novo gasto</small>
+                </div>
+                <span class="seta">↗</span>
               </button>
-              <!-- Atalho 3 -->
+
               <button class="atalho" data-rota="avaliar">
-                <div class="icone-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg></div>
-                <span>Avaliar Local</span>
+                <div class="icone-box">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                </div>
+                <div class="atalho-info">
+                  <span>Avaliar Local</span>
+                  <small>Compartilhar experiência</small>
+                </div>
+                <span class="seta">↗</span>
               </button>
-              <!-- Atalho 4 -->
+
               <button class="atalho" data-rota="checklist">
-                <div class="icone-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div>
-                <span>Checklist <em id="checklistPct">0%</em></span>
+                <div class="icone-box">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                </div>
+                <div class="atalho-info">
+                  <span>Checklist</span>
+                  <small>Itens da bagagem</small>
+                </div>
+                <em id="checklistPct" class="badge-pill">0%</em>
               </button>
-              <!-- Atalho 5 -->
+
               <button class="atalho" data-rota="reembolso">
-                <div class="icone-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></div>
-                <span>Reembolsos <em id="badgeReembolso">0</em></span>
+                <div class="icone-box">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                </div>
+                <div class="atalho-info">
+                  <span>Reembolsos</span>
+                  <small>Solicitações em análise</small>
+                </div>
+                <em id="badgeReembolso" class="badge-pill">0</em>
               </button>
             </div>
           </section>
@@ -120,9 +224,6 @@
       </div>
     </main>
   </div>
-
-  <!-- Aviso Menor de Idade -->
-  <p id="avisoMenor" class="aviso oculto">Atenção: É necessário vínculo com um responsável legal para criar viagens solo.</p>
 
   <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
   <script src="js/inicio.js"></script>
