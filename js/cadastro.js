@@ -36,8 +36,15 @@ if (formCadastro) {
     const email = document.getElementById('email').value.trim().toLowerCase();
     const senha = document.getElementById('senha').value;
     const dataNascimento = document.getElementById('dataNascimento').value;
-    const emailResponsavel = document.getElementById('emailResponsavel').value.trim().toLowerCase();
-    const consentimentoGeo = document.getElementById('consentimentoGeo').checked ? 1 : 0;
+    const emailResponsavel = document.getElementById('emailResponsavel')?.value.trim().toLowerCase();
+    const consentimentoCheck = document.getElementById('consentimentoGeo').checked;
+
+    if (!consentimentoCheck) {
+      alert('É obrigatório autorizar o termo de consentimento (LGPD) para criar sua conta.');
+      return;
+    }
+
+    const consentimentoGeo = 1;
 
     try {
       const resposta = await axios.post('http://localhost:3000/cadastro', {
@@ -49,12 +56,12 @@ if (formCadastro) {
         consentimentoGeo
       });
 
-      alert(resposta.data.mensagem || 'cadastro realizado com sucesso!');
+      alert(resposta.data.mensagem || 'Cadastro realizado com sucesso!');
       window.location.href = 'login.html';
 
     } catch (erro) {
       console.error('erro ao cadastrar:', erro);
-      const msgErro = erro.response?.data?.erro || 'erro ao conectar com o servidor.';
+      const msgErro = erro.response?.data?.erro || 'Erro ao conectar com o servidor.';
       alert(msgErro);
     }
   });
