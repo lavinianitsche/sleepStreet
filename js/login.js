@@ -15,7 +15,7 @@ if (formLogin) {
 
       alert(`Bem-vindo(a), ${resposta.data.usuario.nome}!`);
       
-      localStorage.setItem('usuarioLogado', resposta.data.usuario.email);
+      localStorage.setItem('usuarioLogado', JSON.stringify(resposta.data.usuario));
       window.location.href = 'inicio.html';
 
     } catch (erro) {

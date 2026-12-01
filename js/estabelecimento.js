@@ -15,7 +15,7 @@ async function buscarEstabelecimentos() {
       params.faixa_preco = filtroFaixaPreco.value;
     }
 
-    const response = await axios.get('http://127.0.0.1:3000/estabelecimentos', { params });
+    const response = await axios.get('http://localhost:3000/estabelecimentos', { params });
     console.log("Lista de estabelecimentos recebida:", response.data);
 
     const estabelecimentos = response.data;

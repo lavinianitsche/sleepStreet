@@ -3,11 +3,15 @@ const fmt = (v) => brl.format(v || 0);
 
 // Puxa os dados reais do Back-end
 async function carregarDados() {
-  // Como você ainda não tem o login salvando o ID, vamos forçar o ID 1 (Thalia) para testar
-  const idUsuario = 1; 
+  const usuarioSalvo = JSON.parse(localStorage.getItem('usuarioLogado'));
+
+  if (!usuarioSalvo || !usuarioSalvo.id) {
+    window.location.href = 'login.html';
+    return null;
+  }
 
   try {
-    const response = await axios.get(`http://localhost:3000/home/${idUsuario}`);
+    const response = await axios.get(`http://localhost:3000/home/${usuarioSalvo.id}`);
     return response.data;
   } catch (error) {
     console.error("Erro no back-end:", error);
@@ -34,10 +38,14 @@ function render(dados) {
   const vazio = document.getElementById("estadoVazio");
 
   if (!viagem) {
-    // Sem viagem: mostra o card vazio e bloqueia os atalhos
+    // Sem viagem: mostra o card vazio e bloqueia os atalhos (exceto Buscar Locais)
     card.classList.add("oculto");
     vazio.classList.remove("oculto");
-    document.querySelectorAll(".atalho").forEach(b => b.disabled = true);
+    document.querySelectorAll(".atalho").forEach(b => {
+      if (b.dataset.rota !== "busca") {
+        b.disabled = true;
+      }
+    });
   } else {
     // Com viagem: preenche os dados
     vazio.classList.add("oculto");
@@ -45,7 +53,6 @@ function render(dados) {
     
     document.getElementById("destinoViagem").textContent = viagem.destino;
     document.getElementById("periodoViagem").textContent = viagem.periodo;
-    document.getElementById("tipoViagem").textContent = viagem.tipo;
     document.getElementById("tetoOrcamento").textContent = fmt(viagem.teto);
     document.getElementById("gastoOrcamento").textContent = fmt(viagem.gasto);
 
@@ -65,7 +72,6 @@ function render(dados) {
   const lista = document.getElementById("listaDespesas");
   const semDespesas = document.getElementById("semDespesas");
   
-  // Limpa a lista antes de preencher (para não duplicar se a função rodar 2x)
   lista.innerHTML = ""; 
 
   if (despesas.length === 0) {
@@ -78,6 +84,14 @@ function render(dados) {
       lista.appendChild(li);
     });
   }
+}
+
+// Navegação do atalho Buscar Locais
+const btnBusca = document.querySelector('.atalho[data-rota="busca"]');
+if (btnBusca) {
+  btnBusca.addEventListener('click', () => {
+    window.location.href = 'estabelecimentos_2.html';
+  });
 }
 
 // Inicialização
