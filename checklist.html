@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sleep Street — Checklist Inteligente LaviAir</title>
+  <link rel="stylesheet" href="css/checklist.css" />
+</head>
+<body>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow glow-top"></div>
+    <div class="subtle-grid"></div>
+  </div>
+
+  <div class="app-layout">
+    <!-- Menu Lateral Padronizado -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <a href="inicio.html" class="brand">
+          <div class="brand-logo">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+            </svg>
+          </div>
+          <span class="brand-title">Sleep Street</span>
+        </a>
+
+        <nav class="menu">
+          <a href="inicio.html">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
+            <span>Início</span>
+          </a>
+          <a href="estabelecimentos.html">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <span>Estabelecimentos</span>
+          </a>
+          <a href="inicio.html">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+            <span>Minhas Viagens</span>
+          </a>
+          <a href="inicio.html">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            <span>Despesas</span>
+          </a>
+          <a href="checklist.html" class="ativo">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+            <span>Checklist</span>
+          </a>
+          <a href="inicio.html">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+            <span>Reembolsos</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="nav-badge">
+          <span class="dot"></span>
+          <span>LaviAir &bull; 2026</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="conteudo">
+      <header class="topo">
+        <div>
+          <a href="inicio.html" class="voltar-link">&larr; Voltar ao painel</a>
+          <h1>Checklist Inteligente</h1>
+          <p class="subtitulo">Gere automaticamente sua lista de bagagem conforme dias, clima e perfil da viagem.</p>
+        </div>
+
+        <div class="progresso-pill">
+          <span>Na mala:</span>
+          <strong id="textoProgresso">0%</strong>
+        </div>
+      </header>
+
+      <!-- Gerador Inteligente (RF06) -->
+      <section class="card bloco-secao">
+        <div class="section-head">
+          <div>
+            <h2>Gerador Automático de Bagagem</h2>
+            <p>Calcula quantidades ideais multiplicando pela duração da viagem.</p>
+          </div>
+          <span class="section-pill">RF06 &bull; Inteligente</span>
+        </div>
+
+        <form id="formGerarChecklist" class="form-gerador">
+          <div class="campo">
+            <label for="diasViagem">Duração (dias)</label>
+            <input type="number" id="diasViagem" min="1" max="60" value="4" required />
+          </div>
+
+          <div class="campo">
+            <label for="climaViagem">Clima do destino</label>
+            <select id="climaViagem">
+              <option value="ameno">Ameno / Variável</option>
+              <option value="calor">Calor / Praia</option>
+              <option value="frio">Frio / Inverno</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="perfilViagem">Perfil da viagem</label>
+            <select id="perfilViagem">
+              <option value="turismo">Turismo / Lazer</option>
+              <option value="trabalho">Trabalho / Negócios</option>
+              <option value="aventura">Aventura / Trilhas</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-principal">Gerar Bagagem</button>
+        </form>
+
+        <label class="check-limpar">
+          <input type="checkbox" id="limparAnteriores" checked />
+          <span>Substituir lista anterior ao gerar uma nova</span>
+        </label>
+      </section>
+
+      <!-- Lista de Itens + Adição Manual -->
+      <section class="card bloco-secao">
+        <div class="section-head">
+          <div>
+            <h2>Itens da Sua Mala</h2>
+            <p>Marque o que já separou ou adicione itens extras manualmente.</p>
+          </div>
+          <span class="section-pill" id="contadorItens">0 itens</span>
+        </div>
+
+        <form id="formNovoItem" class="form-manual">
+          <input type="text" id="novoItemNome" placeholder="Adicionar item extra (ex.: Adaptador universal)" required />
+          <input type="number" id="novoItemQtd" min="1" max="99" value="1" title="Quantidade" />
+          <button type="submit" class="btn-secundario">+ Adicionar</button>
+        </form>
+
+        <div class="barra-progresso-wrap">
+          <div id="barraProgressoFill" class="barra-progresso-fill"></div>
+        </div>
+
+        <div id="listaChecklist" class="lista-checklist"></div>
+      </section>
+
+      <footer class="footer">
+        <span>Sleep Street &copy; 2026</span>
+        <span>LaviAir Travel Experience</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="js/checklist.js"></script>
+</body>
+</html>

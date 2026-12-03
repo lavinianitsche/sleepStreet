@@ -99,3 +99,8 @@ if (btnBusca) {
   const dados = await carregarDados();
   render(dados);
 })();
+
+window.avisarModulo = (event, nomeModulo) => {
+  event.preventDefault();
+  alert(`O módulo "${nomeModulo}" está consolidado no seu painel principal e será expandido na próxima versão.`);
+};
