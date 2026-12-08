@@ -18,14 +18,14 @@ async function carregarChecklist() {
 function renderChecklist(itens) {
   const container = document.getElementById('listaChecklist');
   const total = itens.length;
-  const concluidos = itens.filter(i => i.concluido).length;
+  // CORREÇÃO: Lendo 'item_checado' do banco de dados
+  const concluidos = itens.filter(i => i.item_checado === 1 || i.item_checado === true).length;
   const percentual = total > 0 ? Math.round((concluidos / total) * 100) : 0;
 
   document.getElementById('textoProgresso').textContent = `${percentual}%`;
   document.getElementById('contadorItens').textContent = `${concluidos}/${total} itens`;
   document.getElementById('barraProgressoFill').style.width = `${percentual}%`;
 
-  // Sincroniza progresso com o painel inicial (inicio.html)
   localStorage.setItem('progressoChecklistLaviAir', percentual);
 
   container.innerHTML = '';
@@ -37,22 +37,22 @@ function renderChecklist(itens) {
 
   itens.forEach((item) => {
     const div = document.createElement('div');
-    div.className = `item-mala ${item.concluido ? 'concluido' : ''}`;
+    const isChecked = item.item_checado === 1 || item.item_checado === true;
+    div.className = `item-mala ${isChecked ? 'concluido' : ''}`;
     div.innerHTML = `
       <label class="item-mala-esq">
-        <input type="checkbox" ${item.concluido ? 'checked' : ''} onchange="alternarItem(${item.id_item}, this.checked)" />
+        <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="alternarItem(${item.id_checklist_item}, this.checked)" />
         <span class="item-nome">${item.nome_item}</span>
       </label>
       <div class="item-dir">
-        <span class="qtd-badge">${item.quantidade}x</span>
-        <button class="btn-remover" title="Remover item" onclick="removerItem(${item.id_item})">&times;</button>
+        <span class="qtd-badge">1x</span> <!-- Como o DER nao tem quantidade, fixei em 1x -->
+        <button class="btn-remover" title="Remover item" onclick="removerItem(${item.id_checklist_item})">&times;</button>
       </div>
     `;
     container.appendChild(div);
   });
 }
 
-// Gerar bagagem inteligente (RF06)
 document.getElementById('formGerarChecklist').addEventListener('submit', async (e) => {
   e.preventDefault();
   try {
@@ -69,7 +69,6 @@ document.getElementById('formGerarChecklist').addEventListener('submit', async (
   }
 });
 
-// Adicionar item manual
 document.getElementById('formNovoItem').addEventListener('submit', async (e) => {
   e.preventDefault();
   const nomeInput = document.getElementById('novoItemNome');
@@ -89,9 +88,9 @@ document.getElementById('formNovoItem').addEventListener('submit', async (e) => 
   }
 });
 
-window.alternarItem = async (idItem, concluido) => {
+window.alternarItem = async (idItem, item_checado) => {
   try {
-    await axios.patch(`${API_URL}/checklist/${idItem}`, { concluido });
+    await axios.patch(`${API_URL}/checklist/${idItem}`, { item_checado });
     carregarChecklist();
   } catch (err) {
     console.error(err);
