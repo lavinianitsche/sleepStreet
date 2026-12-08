@@ -12,13 +12,14 @@ async function carregarChecklist() {
     renderChecklist(data);
   } catch (err) {
     console.error('Erro ao carregar checklist:', err);
+    // Se der erro (ex: sem viagem ativa), apenas mostra a mala vazia
+    renderChecklist([]);
   }
 }
 
 function renderChecklist(itens) {
   const container = document.getElementById('listaChecklist');
   const total = itens.length;
-  // CORREÇÃO: Lendo 'item_checado' do banco de dados
   const concluidos = itens.filter(i => i.item_checado === 1 || i.item_checado === true).length;
   const percentual = total > 0 ? Math.round((concluidos / total) * 100) : 0;
 
@@ -45,7 +46,7 @@ function renderChecklist(itens) {
         <span class="item-nome">${item.nome_item}</span>
       </label>
       <div class="item-dir">
-        <span class="qtd-badge">1x</span> <!-- Como o DER nao tem quantidade, fixei em 1x -->
+        <span class="qtd-badge">1x</span>
         <button class="btn-remover" title="Remover item" onclick="removerItem(${item.id_checklist_item})">&times;</button>
       </div>
     `;
@@ -72,16 +73,14 @@ document.getElementById('formGerarChecklist').addEventListener('submit', async (
 document.getElementById('formNovoItem').addEventListener('submit', async (e) => {
   e.preventDefault();
   const nomeInput = document.getElementById('novoItemNome');
-  const qtdInput = document.getElementById('novoItemQtd');
 
   try {
     await axios.post(`${API_URL}/checklist`, {
       idUsuario: usuarioLogado.id,
-      nome_item: nomeInput.value.trim(),
-      quantidade: qtdInput.value
+      nome_item: nomeInput.value.trim()
+      // A quantidade foi removida daqui pois o DER não tem essa coluna
     });
     nomeInput.value = '';
-    qtdInput.value = 1;
     carregarChecklist();
   } catch (err) {
     alert(err.response?.data?.erro || 'Erro ao adicionar item.');
