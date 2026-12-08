@@ -3,6 +3,14 @@ const filtroCategoria = document.getElementById('filtroCategoria');
 const filtroFaixaPreco = document.getElementById('filtroFaixaPreco');
 const listaEstabelecimentos = document.getElementById('listaEstabelecimentos');
 
+// Função para deixar as palavras bonitas na tela
+function formatarTexto(texto) {
+  if (!texto) return '';
+  if (texto === 'hotel') return 'Hospedagem';
+  if (texto === 'luxo') return 'Alto / Luxo';
+  return texto.charAt(0).toUpperCase() + texto.slice(1);
+}
+
 async function buscarEstabelecimentos() {
   try {
     const params = {};
@@ -30,10 +38,15 @@ async function buscarEstabelecimentos() {
     estabelecimentos.forEach((item) => {
       const card = document.createElement('div');
       card.className = 'card-item';
+      
+      // Formata os horários para tirar os segundos (ex: 08:00:00 -> 08:00)
+      const abertura = item.horario_abertura ? item.horario_abertura.slice(0, 5) : '--:--';
+      const fechamento = item.horario_fechamento ? item.horario_fechamento.slice(0, 5) : '--:--';
+
       card.innerHTML = `
         <h3>${item.nome}</h3>
-        <p>Categoria: ${item.categoria} | Preço: ${item.faixa_preco}</p>
-        <p>Avaliação: ${item.avaliacao_media ?? 'Sem nota'} | Horário: ${item.horario_abertura ?? '--'} - ${item.horario_fechamento ?? '--'}</p>
+        <p>Categoria: <strong>${formatarTexto(item.categoria)}</strong> | Preço: <strong>${formatarTexto(item.faixa_preco)}</strong></p>
+        <p>Avaliação: ${item.avaliacao_media ?? 'Sem nota'} | Horário: ${abertura} às ${fechamento}</p>
       `;
       listaEstabelecimentos.appendChild(card);
     });

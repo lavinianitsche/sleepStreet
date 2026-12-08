@@ -1,7 +1,7 @@
 const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
 
-// Proteção de rota no Front-end (RBAC)
-if (!usuarioLogado || usuarioLogado.tipo !== 'admin') {
+// 1. CORREÇÃO: Mudar 'admin' para 'administrador' para bater com o banco de dados novo
+if (!usuarioLogado || usuarioLogado.tipo !== 'administrador') {
   alert('Acesso restrito ao perfil Administrador.');
   window.location.href = 'login.html';
 }
@@ -11,7 +11,7 @@ document.getElementById('nomeAdmin').textContent = usuarioLogado.nome || 'Admini
 const apiAdmin = axios.create({
   baseURL: 'http://localhost:3000',
   headers: {
-    'x-admin-id': usuarioLogado.id
+    'x-admin-id': usuarioLogado.id // Envia o ID no cabeçalho
   }
 });
 
@@ -73,7 +73,6 @@ function renderEstabelecimentos(lista) {
   });
 }
 
-// Abre formulário inline no próprio card para editar preço, categoria, nome e horário
 window.abrirEdicaoEstabelecimento = (id) => {
   const est = listaEstabelecimentosCache.find(item => item.id_estabelecimento === id);
   if (!est) return;
@@ -85,13 +84,13 @@ window.abrirEdicaoEstabelecimento = (id) => {
       <select id="edit-cat-${id}">
         <option value="restaurante" ${est.categoria === 'restaurante' ? 'selected' : ''}>Restaurante</option>
         <option value="mercado" ${est.categoria === 'mercado' ? 'selected' : ''}>Mercado</option>
-        <option value="hospedagem" ${est.categoria === 'hospedagem' ? 'selected' : ''}>Hospedagem</option>
+        <option value="hotel" ${est.categoria === 'hotel' ? 'selected' : ''}>Hospedagem</option>
         <option value="atracao" ${est.categoria === 'atracao' ? 'selected' : ''}>Atração</option>
       </select>
       <select id="edit-preco-${id}">
         <option value="economico" ${est.faixa_preco === 'economico' ? 'selected' : ''}>Econômico</option>
         <option value="moderado" ${est.faixa_preco === 'moderado' ? 'selected' : ''}>Moderado</option>
-        <option value="alto" ${est.faixa_preco === 'alto' ? 'selected' : ''}>Alto</option>
+        <option value="luxo" ${est.faixa_preco === 'luxo' ? 'selected' : ''}>Alto / Luxo</option>
       </select>
       <input type="time" id="edit-abertura-${id}" value="${(est.horario_abertura || '08:00').slice(0, 5)}" />
       <input type="time" id="edit-fechamento-${id}" value="${(est.horario_fechamento || '22:00').slice(0, 5)}" />
@@ -156,7 +155,6 @@ function renderReembolsos(lista) {
   });
 }
 
-// Cadastrar novo estabelecimento
 document.getElementById('formNovoEstabelecimento').addEventListener('submit', async (e) => {
   e.preventDefault();
   try {
@@ -174,7 +172,6 @@ document.getElementById('formNovoEstabelecimento').addEventListener('submit', as
   }
 });
 
-// Moderar status do estabelecimento
 window.alternarStatusEstabelecimento = async (id, novoStatus) => {
   try {
     await apiAdmin.patch(`/admin/estabelecimentos/${id}/status`, { ativo: novoStatus });
@@ -184,7 +181,6 @@ window.alternarStatusEstabelecimento = async (id, novoStatus) => {
   }
 };
 
-// Auditar reembolso
 window.auditarReembolso = async (id, status) => {
   try {
     await apiAdmin.patch(`/admin/reembolsos/${id}`, { status });
@@ -194,7 +190,6 @@ window.auditarReembolso = async (id, status) => {
   }
 };
 
-// Logout
 document.getElementById('btnSairAdmin').addEventListener('click', () => {
   localStorage.removeItem('usuarioLogado');
   window.location.href = 'login.html';
