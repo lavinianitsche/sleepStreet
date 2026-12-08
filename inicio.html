@@ -14,7 +14,6 @@
   </div>
 
   <div class="app-layout">
-    <!-- Menu Lateral -->
     <aside class="sidebar">
       <div class="sidebar-top">
         <a href="index.html" class="brand">
@@ -37,7 +36,7 @@
           </a>
           <a href="inicio.html" onclick="avisarModulo(event, 'Minhas Viagens')">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
-            <span>Minhas Viagens</span>
+            <span>Minhas viagens</span>
           </a>
           <a href="inicio.html" onclick="avisarModulo(event, 'Despesas')">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
@@ -60,10 +59,7 @@
       </div>
     </aside>
 
-    <!-- Conteúdo Principal -->
     <main class="conteudo">
-      
-      <!-- Cabeçalho -->
       <header class="topo">
         <div>
           <p class="saudacao">Bem-vindo de volta,</p>
@@ -84,23 +80,17 @@
         </div>
       </header>
 
-      <!-- Aviso Menor de Idade -->
       <div id="avisoMenor" class="aviso oculto">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
         <span>Atenção: É necessário vínculo com um responsável legal para criar viagens solo.</span>
       </div>
 
-      <!-- Grid Dashboard -->
       <div class="grid-dashboard">
-        
-        <!-- Coluna Esquerda -->
         <div class="coluna-esquerda">
-          
-          <!-- Card de Viagem Ativa (Cartão Azul-Marinho) -->
           <section id="cardViagem" class="card-viagem oculto">
             <div class="card-viagem-top">
               <div>
-                <span class="tag">VIAGEM ATIVA</span>
+                <span class="tag">Viagem ativa</span>
                 <h2 id="destinoViagem">—</h2>
                 <p id="periodoViagem" class="subtitulo">—</p>
               </div>
@@ -134,7 +124,6 @@
             </div>
           </section>
 
-          <!-- Estado Vazio -->
           <section id="estadoVazio" class="card card-vazio oculto">
             <div class="vazio-icon">
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -146,23 +135,20 @@
             <button class="btn-principal">Criar nova viagem</button>
           </section>
 
-          <!-- Despesas Recentes -->
           <section class="card">
             <div class="section-head">
-              <h3>Despesas Recentes</h3>
+              <h3>Despesas recentes</h3>
               <span class="section-pill">Últimos registros</span>
             </div>
             <ul id="listaDespesas" class="lista-despesas"></ul>
             <p id="semDespesas" class="vazio-texto oculto">Nenhuma despesa registrada nesta viagem.</p>
           </section>
-
         </div>
 
-        <!-- Coluna Direita (Ações Rápidas) -->
         <div class="coluna-direita">
           <section class="card card-atalhos">
             <div class="section-head">
-              <h3>Ações Rápidas</h3>
+              <h3>Ações rápidas</h3>
               <span class="section-pill">Atalhos</span>
             </div>
 
@@ -172,7 +158,7 @@
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                 </div>
                 <div class="atalho-info">
-                  <span>Buscar Locais</span>
+                  <span>Buscar locais</span>
                   <small>Restaurantes, hotéis e rotas</small>
                 </div>
                 <span class="seta">↗</span>
@@ -183,7 +169,7 @@
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
                 </div>
                 <div class="atalho-info">
-                  <span>Add Despesa</span>
+                  <span>Add despesa</span>
                   <small>Registrar novo gasto</small>
                 </div>
                 <span class="seta">↗</span>
@@ -194,7 +180,7 @@
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
                 </div>
                 <div class="atalho-info">
-                  <span>Avaliar Local</span>
+                  <span>Avaliar local</span>
                   <small>Compartilhar experiência</small>
                 </div>
                 <span class="seta">↗</span>
@@ -224,7 +210,6 @@
             </div>
           </section>
         </div>
-
       </div>
     </main>
   </div>

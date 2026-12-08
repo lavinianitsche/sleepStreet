@@ -1,8 +1,7 @@
 const usuarioLogado = JSON.parse(localStorage.getItem('usuarioLogado'));
 
-// 1. CORREÇÃO: Mudar 'admin' para 'administrador' para bater com o banco de dados novo
 if (!usuarioLogado || usuarioLogado.tipo !== 'administrador') {
-  alert('Acesso restrito ao perfil Administrador.');
+  alert('Acesso restrito ao perfil administrador.');
   window.location.href = 'login.html';
 }
 
@@ -11,7 +10,7 @@ document.getElementById('nomeAdmin').textContent = usuarioLogado.nome || 'Admini
 const apiAdmin = axios.create({
   baseURL: 'http://localhost:3000',
   headers: {
-    'x-admin-id': usuarioLogado.id // Envia o ID no cabeçalho
+    'x-admin-id': usuarioLogado.id
   }
 });
 

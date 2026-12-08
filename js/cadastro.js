@@ -13,7 +13,6 @@ function calcularIdade(dataNascimento) {
   return idade;
 }
 
-// mostra ou esconde o campo do responsavel baseado na idade
 if (dataNascimentoInput) {
   dataNascimentoInput.addEventListener('change', (e) => {
     const idade = calcularIdade(e.target.value);
@@ -60,7 +59,7 @@ if (formCadastro) {
       window.location.href = 'login.html';
 
     } catch (erro) {
-      console.error('erro ao cadastrar:', erro);
+      console.error('Erro ao cadastrar:', erro);
       const msgErro = erro.response?.data?.erro || 'Erro ao conectar com o servidor.';
       alert(msgErro);
     }

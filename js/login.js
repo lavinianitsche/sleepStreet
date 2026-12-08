@@ -25,7 +25,7 @@ if (formLogin) {
       }
 
     } catch (erro) {
-      console.error('erro ao logar:', erro);
+      console.error('Erro ao logar:', erro);
       const msgErro = erro.response?.data?.erro || 'E-mail ou senha incorretos.';
       alert(msgErro);
     }

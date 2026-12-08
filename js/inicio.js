@@ -1,7 +1,6 @@
 const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
 const fmt = (v) => brl.format(v || 0);
 
-// Puxa os dados reais do Back-end
 async function carregarDados() {
   const usuarioSalvo = JSON.parse(localStorage.getItem('usuarioLogado'));
 
@@ -25,20 +24,16 @@ function render(dados) {
   
   const { usuario, viagem, checklist, reembolsos, despesas } = dados;
 
-  // 1. Nome do usuário
   document.getElementById("nomeUsuario").textContent = usuario.nome;
 
-  // 2. Validação de maioridade (RN01)
   if (!usuario.maiorIdade) {
     document.getElementById("avisoMenor").classList.remove("oculto");
   }
 
-  // 3. Viagem ativa ou Estado Vazio
   const card = document.getElementById("cardViagem");
   const vazio = document.getElementById("estadoVazio");
 
   if (!viagem) {
-    // Sem viagem: mostra o card vazio e bloqueia os atalhos (exceto Buscar Locais)
     card.classList.add("oculto");
     vazio.classList.remove("oculto");
     document.querySelectorAll(".atalho").forEach(b => {
@@ -47,7 +42,6 @@ function render(dados) {
       }
     });
   } else {
-    // Com viagem: preenche os dados
     vazio.classList.add("oculto");
     card.classList.remove("oculto");
     
@@ -56,19 +50,16 @@ function render(dados) {
     document.getElementById("tetoOrcamento").textContent = fmt(viagem.teto);
     document.getElementById("gastoOrcamento").textContent = fmt(viagem.gasto);
 
-    // Cálculo do orçamento
     const saldo = viagem.teto - viagem.gasto;
     const pct = Math.min((viagem.gasto / viagem.teto) * 100, 100);
     document.getElementById("barraProgresso").style.width = pct + "%";
     document.getElementById("saldoOrcamento").textContent = `Saldo: ${fmt(saldo)}`;
   }
 
-  // 4. Badges (Checklist e Reembolso)
   const pctCheck = checklist.total ? Math.round((checklist.marcados / checklist.total) * 100) : 0;
   document.getElementById("checklistPct").textContent = pctCheck + "%";
   document.getElementById("badgeReembolso").textContent = reembolsos.emAnalise;
 
-  // 5. Lista de despesas
   const lista = document.getElementById("listaDespesas");
   const semDespesas = document.getElementById("semDespesas");
   
@@ -86,7 +77,6 @@ function render(dados) {
   }
 }
 
-// Navegação do atalho Buscar Locais
 const btnBusca = document.querySelector('.atalho[data-rota="busca"]');
 if (btnBusca) {
   btnBusca.addEventListener('click', () => {
@@ -94,7 +84,13 @@ if (btnBusca) {
   });
 }
 
-// Inicialização
+const btnChecklist = document.querySelector('.atalho[data-rota="checklist"]');
+if (btnChecklist) {
+  btnChecklist.addEventListener('click', () => {
+    window.location.href = 'checklist.html';
+  });
+}
+
 (async function init() {
   const dados = await carregarDados();
   render(dados);

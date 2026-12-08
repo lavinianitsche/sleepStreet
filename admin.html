@@ -14,7 +14,6 @@
   </div>
 
   <div class="app-layout">
-    <!-- Menu Lateral -->
     <aside class="sidebar">
       <div class="sidebar-top">
         <a href="index.html" class="brand">
@@ -29,15 +28,15 @@
         <nav class="menu">
           <a href="#secaoMetricas" class="ativo">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect></svg>
-            <span>Visão Geral</span>
+            <span>Visão geral</span>
           </a>
           <a href="#secaoEstabelecimentos">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-            <span>Moderar Locais</span>
+            <span>Moderar locais</span>
           </a>
           <a href="#secaoReembolsos">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-            <span>Auditoria Reembolsos</span>
+            <span>Auditoria reembolsos</span>
           </a>
         </nav>
       </div>
@@ -51,11 +50,10 @@
       </div>
     </aside>
 
-    <!-- Conteúdo Principal -->
     <main class="conteudo">
       <header class="topo">
         <div>
-          <p class="saudacao">Controle de Acesso RBAC &bull; Suporte</p>
+          <p class="saudacao">Controle de acesso RBAC &bull; Suporte</p>
           <h1 id="nomeAdmin">Administrador</h1>
         </div>
 
@@ -65,38 +63,36 @@
         </div>
       </header>
 
-      <!-- Métricas -->
       <section id="secaoMetricas" class="grid-metricas">
         <div class="metrica-card destaque">
-          <span class="m-label">Reembolsos em Análise</span>
+          <span class="m-label">Reembolsos em análise</span>
           <strong id="mReembolsos">0</strong>
           <small>Chamados aguardando auditoria</small>
         </div>
 
         <div class="metrica-card">
-          <span class="m-label">Estabelecimentos Ativos</span>
+          <span class="m-label">Estabelecimentos ativos</span>
           <strong id="mEstabelecimentos">0</strong>
           <small>Visíveis na busca por preço</small>
         </div>
 
         <div class="metrica-card">
-          <span class="m-label">Viajantes Cadastrados</span>
+          <span class="m-label">Viajantes cadastrados</span>
           <strong id="mViajantes">0</strong>
           <small>Contas ativas na plataforma</small>
         </div>
 
         <div class="metrica-card">
-          <span class="m-label">Viajantes Dependentes (-18)</span>
+          <span class="m-label">Viajantes dependentes (-18)</span>
           <strong id="mMenores">0</strong>
           <small>Sob tutela de responsável legal</small>
         </div>
       </section>
 
-      <!-- Gestão e Moderação de Estabelecimentos -->
       <section id="secaoEstabelecimentos" class="card bloco-secao">
         <div class="section-head">
           <div>
-            <h2>Cadastrar &amp; Moderar Estabelecimentos</h2>
+            <h2>Cadastrar &amp; moderar estabelecimentos</h2>
             <p>Gerencie locais, categorias e faixas de preço disponíveis para os viajantes.</p>
           </div>
           <span class="section-pill">RF03 &bull; Catálogo</span>
@@ -125,11 +121,10 @@
         <div id="listaAdminEstabelecimentos" class="lista-admin"></div>
       </section>
 
-      <!-- Auditoria de Solicitações de Reembolso -->
       <section id="secaoReembolsos" class="card bloco-secao">
         <div class="section-head">
           <div>
-            <h2>Auditoria de Solicitações de Reembolso</h2>
+            <h2>Auditoria de solicitações de reembolso</h2>
             <p>Analise incidentes reportados nas viagens e atualize o parecer operacional.</p>
           </div>
           <span class="section-pill">RF07 &bull; RN02</span>

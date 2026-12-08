@@ -3,7 +3,6 @@ const filtroCategoria = document.getElementById('filtroCategoria');
 const filtroFaixaPreco = document.getElementById('filtroFaixaPreco');
 const listaEstabelecimentos = document.getElementById('listaEstabelecimentos');
 
-// Função para deixar as palavras bonitas na tela
 function formatarTexto(texto) {
   if (!texto) return '';
   if (texto === 'hotel') return 'Hospedagem';
@@ -39,7 +38,6 @@ async function buscarEstabelecimentos() {
       const card = document.createElement('div');
       card.className = 'card-item';
       
-      // Formata os horários para tirar os segundos (ex: 08:00:00 -> 08:00)
       const abertura = item.horario_abertura ? item.horario_abertura.slice(0, 5) : '--:--';
       const fechamento = item.horario_fechamento ? item.horario_fechamento.slice(0, 5) : '--:--';
 

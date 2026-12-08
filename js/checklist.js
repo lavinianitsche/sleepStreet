@@ -12,7 +12,6 @@ async function carregarChecklist() {
     renderChecklist(data);
   } catch (err) {
     console.error('Erro ao carregar checklist:', err);
-    // Se der erro (ex: sem viagem ativa), apenas mostra a mala vazia
     renderChecklist([]);
   }
 }
@@ -78,7 +77,6 @@ document.getElementById('formNovoItem').addEventListener('submit', async (e) => 
     await axios.post(`${API_URL}/checklist`, {
       idUsuario: usuarioLogado.id,
       nome_item: nomeInput.value.trim()
-      // A quantidade foi removida daqui pois o DER não tem essa coluna
     });
     nomeInput.value = '';
     carregarChecklist();
